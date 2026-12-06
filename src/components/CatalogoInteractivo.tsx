@@ -126,7 +126,7 @@ export default function CatalogoInteractivo({ productos }: { productos: Producto
             Colección 2026
           </span>
           <h2 className="text-xl sm:text-2xl font-bold text-white mt-1">
-            Accesorios originales y de carga rápida
+            Accesorios originales y de variedad
           </h2>
           <p className="text-sm text-slate-300 mt-1">
             Filtra por categoría, compara precios y arma tu pedido en el carrito.
