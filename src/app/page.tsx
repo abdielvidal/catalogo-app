@@ -1,5 +1,4 @@
 import { supabase } from '@/lib/supabase';
-import Link from 'next/link';
 
 export const dynamic = 'force-dynamic';
 
@@ -11,19 +10,16 @@ export default async function HomePage() {
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100">
-      {/* Barra superior */}
+      {/* Barra superior pública */}
       <header className="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-10">
         <div className="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
           <div>
             <h1 className="text-xl sm:text-2xl font-bold text-emerald-400">TechStore Móvil</h1>
-            <p className="text-xs text-slate-400">Catálogo de accesorios en tiempo real</p>
+            <p className="text-xs text-slate-400">Catálogo oficial de accesorios</p>
           </div>
-          <Link
-            href="/agregar"
-            className="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-semibold px-4 py-2 rounded-lg text-sm transition"
-          >
-            + Agregar Producto
-          </Link>
+          <span className="text-xs text-slate-400 bg-slate-800 px-3 py-1.5 rounded-full border border-slate-700">
+            Envíos y disponibilidad inmediata
+          </span>
         </div>
       </header>
 
@@ -37,13 +33,7 @@ export default async function HomePage() {
 
         {!productos || productos.length === 0 ? (
           <div className="text-center py-20 bg-slate-900/50 border border-slate-800 rounded-2xl">
-            <p className="text-slate-400 text-lg mb-4">Aún no hay productos en el catálogo.</p>
-            <Link
-              href="/agregar"
-              className="inline-block bg-emerald-500 text-slate-950 font-bold px-6 py-2.5 rounded-lg"
-            >
-              Agregar el primero
-            </Link>
+            <p className="text-slate-400 text-lg">Próximamente nuevos accesorios disponibles.</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">

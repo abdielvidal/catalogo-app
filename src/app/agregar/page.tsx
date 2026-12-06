@@ -7,6 +7,7 @@ import Link from 'next/link';
 
 export default function AgregarProducto() {
   const router = useRouter();
+  const [claveAdmin, setClaveAdmin] = useState('');
   const [nombre, setNombre] = useState('');
   const [categoria, setCategoria] = useState('Fundas');
   const [precio, setPrecio] = useState('');
@@ -17,8 +18,14 @@ export default function AgregarProducto() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setCargando(true);
     setMensaje('');
+
+    if (claveAdmin !== 'admin2026') {
+      setMensaje('Clave de administrador incorrecta. Acceso denegado.');
+      return;
+    }
+
+    setCargando(true);
 
     const { error } = await supabase.from('productos').insert([
       {
@@ -44,9 +51,12 @@ export default function AgregarProducto() {
     <div className="min-h-screen bg-slate-950 text-slate-100 py-12 px-4">
       <div className="max-w-xl mx-auto bg-slate-900 border border-slate-800 rounded-2xl p-8 shadow-xl">
         <div className="flex justify-between items-center mb-6">
-          <h1 className="text-2xl font-bold text-emerald-400">Nuevo Producto</h1>
+          <div>
+            <span className="text-xs uppercase tracking-wider text-amber-400 font-semibold">Panel Privado</span>
+            <h1 className="text-2xl font-bold text-emerald-400">Nuevo Producto</h1>
+          </div>
           <Link href="/" className="text-sm text-slate-400 hover:text-white transition">
-            ← Volver al catálogo
+            ← Ver vista pública
           </Link>
         </div>
 
@@ -57,6 +67,18 @@ export default function AgregarProducto() {
         )}
 
         <form onSubmit={handleSubmit} className="space-y-5">
+          <div>
+            <label className="block text-sm font-medium text-amber-300 mb-1">Clave de Administrador *</label>
+            <input
+              type="password"
+              required
+              placeholder="Ingresa tu contraseña de administrador"
+              value={claveAdmin}
+              onChange={(e) => setClaveAdmin(e.target.value)}
+              className="w-full rounded-lg bg-slate-800 border border-amber-500/40 px-4 py-2.5 text-white focus:outline-none focus:border-amber-400"
+            />
+          </div>
+
           <div>
             <label className="block text-sm font-medium text-slate-300 mb-1">Nombre del producto *</label>
             <input
